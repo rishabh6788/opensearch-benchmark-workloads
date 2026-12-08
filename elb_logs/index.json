@@ -9,7 +9,7 @@
     "index.translog.durability": {{index_translog_durability | default("async") | tojson}},
     "index.sort.field": [ "@timestamp" ],
     "index.sort.order": [ "asc" ]
-    {%- if parquet_enabled_index | default(true) %}
+    {%- if parquet_enabled_index | default(false) %}
     ,"index.pluggable.dataformat.enabled": true
     ,"index.pluggable.dataformat": "composite"
     ,"index.composite.primary_data_format": "parquet"

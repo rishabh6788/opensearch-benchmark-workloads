@@ -89,7 +89,7 @@ This workload allows the following parameters to be specified using `--workload-
 * `query_cache_enabled` (default: false)
 * `requests_cache_enabled` (default: false)
 * `index_translog_durability` (default: "async")
-* `parquet_enabled_index` (default: true): Whether to create the index with the composite (parquet primary, lucene secondary) data format.
+* `parquet_enabled_index` (default: false): Whether to create the index with the composite (parquet primary, lucene secondary) data format.
 * `cluster_health` (default: "green"): The minimum required cluster health.
 * `error_level` (default: "non-fatal"): Available for bulk operations only to specify ignore-response-error-level.
 * `warmup_time_period` (default: 120): Warmup time period in seconds for the bulk indexing operation.
