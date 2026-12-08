@@ -91,7 +91,7 @@
             "operation-type": "put-settings",
             "body": {
               "transient": {
-                  "plugins.ppl.syntax.legacy.preferred": "{{legacy_syntax | default("true")}}"
+                  "plugins.ppl.syntax.legacy.preferred": "{{legacy_syntax | default("false")}}"
               }
               {% if analytics_oversampling is defined and analytics_oversampling %}
               ,"persistent": {
