@@ -6,7 +6,6 @@
     "index.queries.cache.enabled": {{query_cache_enabled | default(false) | tojson}},
     "index.requests.cache.enable": {{requests_cache_enabled | default(false) | tojson}},
     "index.codec": "{{codec | default('best_compression')}}",
-    "index.derived_source.enabled": {{derived_source_enabled | default(false) | tojson}},
     "index.sort.field": ["ServiceName", "Timestamp"],
     "index.sort.order": ["asc", "asc"],
     "analysis": {
@@ -37,12 +36,12 @@
       "ServiceName":        { "type": "keyword", "index_options": "docs", "norms": false },
       "Body":               { "type": "text", "analyzer": "body_analyzer" },
       "ResourceSchemaUrl":  { "type": "keyword", "index": false },
-      "ResourceAttributes": { "type": "object", "enabled": false },
+      "ResourceAttributes": { "type": "flat_object" },
       "ScopeSchemaUrl":     { "type": "keyword", "index": false },
       "ScopeName":          { "type": "keyword", "index": false },
       "ScopeVersion":       { "type": "keyword", "index": false },
-      "ScopeAttributes":    { "type": "object", "enabled": false },
-      "LogAttributes":      { "type": "object", "enabled": false }
+      "ScopeAttributes":    { "type": "flat_object" },
+      "LogAttributes":      { "type": "flat_object" }
     }
   }
 }
