@@ -1,6 +1,6 @@
 {
   "name": "searchbench",
-  "description": "Indexes the OTel logs dataset and runs the SearchBench queries (ClickHouse queries.sql, as OpenSearch PPL): count, top-k, group-by, recent and join",
+  "description": "Indexes the OTel logs dataset and runs the SearchBench queries (ClickHouse queries.sql, as OpenSearch PPL): count, group-by, recent and join",
   "default": true,
   "schedule": [
     {% with default_index_settings={}, index_name="searchbench" %}
@@ -8,7 +8,6 @@
     {% endwith %}
     {{ benchmark.collect(parts="ppl/setup.json") }},
     {{ benchmark.collect(parts="ppl/count.json") }},
-    {{ benchmark.collect(parts="ppl/top-k.json") }},
     {{ benchmark.collect(parts="ppl/group-by.json") }},
     {{ benchmark.collect(parts="ppl/recent.json") }},
     {{ benchmark.collect(parts="ppl/join.json") }}
@@ -21,7 +20,6 @@
   "schedule": [
     {{ benchmark.collect(parts="ppl/setup.json") }},
     {{ benchmark.collect(parts="ppl/count.json") }},
-    {{ benchmark.collect(parts="ppl/top-k.json") }},
     {{ benchmark.collect(parts="ppl/group-by.json") }},
     {{ benchmark.collect(parts="ppl/recent.json") }},
     {{ benchmark.collect(parts="ppl/join.json") }}
@@ -34,15 +32,6 @@
   "schedule": [
     {{ benchmark.collect(parts="ppl/setup.json") }},
     {{ benchmark.collect(parts="ppl/count.json") }}
-  ]
-},
-{
-  "name": "searchbench-top-k",
-  "description": "Runs only the SearchBench top-k PPL queries against an already-indexed dataset (skip ingest)",
-  "default": false,
-  "schedule": [
-    {{ benchmark.collect(parts="ppl/setup.json") }},
-    {{ benchmark.collect(parts="ppl/top-k.json") }}
   ]
 },
 {
