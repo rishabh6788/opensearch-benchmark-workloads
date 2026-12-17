@@ -1,0 +1,112 @@
+{
+  "operation": "q68-recent-checkout-and-window-30m",
+  "warmup-iterations": {{ q68_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q68_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q68_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q68_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q69-recent-or-severity-window-30m",
+  "warmup-iterations": {{ q69_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q69_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q69_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q69_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q70-recent-term-window-6h",
+  "warmup-iterations": {{ q70_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q70_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q70_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q70_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q71-recent-phrase-window-6h",
+  "warmup-iterations": {{ q71_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q71_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q71_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q71_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q72-recent-payment-charge-window-30m",
+  "warmup-iterations": {{ q72_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q72_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q72_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q72_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q73-recent-cart-window-30m",
+  "warmup-iterations": {{ q73_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q73_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q73_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q73_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q74-recent-regexp-window-6h",
+  "warmup-iterations": {{ q74_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q74_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q74_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q74_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q75-recent-or-3-tokens-window-30m",
+  "warmup-iterations": {{ q75_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q75_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q75_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q75_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q76-recent-checkout-and-window-30m-unordered",
+  "warmup-iterations": {{ q76_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q76_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q76_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q76_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q77-recent-or-severity-window-30m-unordered",
+  "warmup-iterations": {{ q77_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q77_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q77_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q77_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q78-recent-term-window-6h-unordered",
+  "warmup-iterations": {{ q78_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q78_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q78_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q78_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q79-recent-phrase-window-6h-unordered",
+  "warmup-iterations": {{ q79_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q79_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q79_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q79_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q80-recent-payment-charge-window-30m-unordered",
+  "warmup-iterations": {{ q80_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q80_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q80_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q80_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q81-recent-cart-window-30m-unordered",
+  "warmup-iterations": {{ q81_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q81_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q81_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q81_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q82-recent-regexp-window-6h-unordered",
+  "warmup-iterations": {{ q82_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q82_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q82_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q82_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q83-recent-or-3-tokens-window-30m-unordered",
+  "warmup-iterations": {{ q83_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q83_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q83_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q83_clients or search_clients | default(1) }}
+}

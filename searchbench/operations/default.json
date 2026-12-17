@@ -1,0 +1,840 @@
+    {
+      "name": "index-append",
+      "operation-type": "bulk",
+      "bulk-size": {{bulk_size | default(5000)}},
+      "ingest-percentage": {{ingest_percentage | default(100)}}
+    },
+    {
+      "name": "flush-index",
+      "operation-type": "raw-request",
+      "path": "/{{ index_name | default('searchbench') }}/_flush",
+      "method": "POST"
+    },
+    {
+      "name": "q01-count-term-hi",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q02-count-term-lo",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'payment') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q03-count-and-2-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'failed order', operator='AND') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q04-count-and-4-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'failed charge card cache', operator='AND') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q05-count-and-8-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'failed send order confirmation email service expected post', operator='AND') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q06-count-or-2-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error failed') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q07-count-or-4-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'connection request conversion post') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q08-count-or-8-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'payment exception refused send confirmation email expected deadline') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q09-count-or-minmatch-2-of-4",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error failed charge cache', minimum_should_match=2) | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q10-count-phrase-2-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match_phrase(Body, 'place order') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q11-count-phrase-4-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match_phrase(Body, 'failed to place order') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q12-count-phrase-8-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match_phrase(Body, 'post to email service expected 200 got 500') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q13-count-phrase-proximity",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match_phrase(Body, 'failed order', slop=2) | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q14-count-phrase-or-term",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match_phrase(Body, 'failed to place order') or match(Body, 'charge') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q15-count-phrase-and-term",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match_phrase(Body, 'failed to place order') and match(Body, 'charge') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q16-count-regexp-charg",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], '/charg.*/') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q17-count-regexp-ord",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], '/ord.*/') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q18-count-regexp-conn",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], '/conn.*/') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q19-count-regexp-single-char-wildcard",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], '/c.che/') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q20-count-prefix-conn",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], 'conn*') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q21-count-prefix-charg",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], 'charg*') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q22-count-fuzzy-1",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], 'connection~1', fuzzy_max_expansions=1024) | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q23-count-fuzzy-2",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], 'connection~2', fuzzy_max_expansions=1024) | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q24-count-fuzzy-2-and-prefix",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], 'connection~2 AND conn*', fuzzy_max_expansions=1024) | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q25-count-like-prefix-wildcard",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], 'conn*') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q26-count-like-suffix-wildcard",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], '*tion') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q27-count-like-middle-wildcard",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], '*nnec*') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q28-count-and-negation",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error') and not match(Body, 'cache') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q29-count-or-negation",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error failed') and not match(Body, 'charge') | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q30-count-term-window-6h",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error') and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 06:00:00' | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q31-count-and-service-window-6h",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where ServiceName = 'frontend' and match(Body, 'failed') and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 06:00:00' | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q32-count-or-8-tokens-window-6h",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'payment exception refused send confirmation email expected deadline') and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 06:00:00' | stats count() as cnt"
+      }
+    },
+    {
+      "name": "q33-top-k-term-hi",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'charge') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q34-top-k-term-mid",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'connection') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q35-top-k-term-lo",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'payment') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q36-top-k-and-2-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'failed order', operator='AND') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q37-top-k-and-4-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'failed charge card cache', operator='AND') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q38-top-k-and-8-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'failed send order confirmation email service expected post', operator='AND') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q39-top-k-or-2-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error failed') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q40-top-k-or-4-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'connection request conversion post') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q41-top-k-or-8-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'payment exception refused send confirmation email expected deadline') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q42-top-k-or-minmatch-2-of-4",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error failed charge cache', minimum_should_match=2) | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q43-top-k-phrase-2-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match_phrase(Body, 'place order') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q44-top-k-phrase-4-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match_phrase(Body, 'failed to place order') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q45-top-k-phrase-8-tokens",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match_phrase(Body, 'post to email service expected 200 got 500') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q46-top-k-regexp-conn",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], '/conn.*/') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q47-top-k-prefix-charg",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], 'charg*') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q48-top-k-fuzzy-1",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], 'connection~1', fuzzy_max_expansions=1024) | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q49-top-k-fuzzy-2",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], 'connection~2', fuzzy_max_expansions=1024) | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q50-top-k-like-prefix-wildcard",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], 'conn*') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q51-top-k-phrase-or-term",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match_phrase(Body, 'failed to place order') or match(Body, 'charge') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q52-top-k-and-negation",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error') and not match(Body, 'cache') | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q53-top-k-term-service-window-6h",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'charge') and ServiceName = 'payment' and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 06:00:00' | sort - _score | fields Timestamp, ServiceName, Body | head 100"
+      }
+    },
+    {
+      "name": "q54-group-by-severity-or-ordered",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error failed') | stats count() as cnt by SeverityText | sort - cnt"
+      }
+    },
+    {
+      "name": "q55-group-by-severity-term-ordered",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'charge') | stats count() as cnt by SeverityText | sort - cnt"
+      }
+    },
+    {
+      "name": "q56-group-by-severity-and-unordered",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'failed order', operator='AND') | stats count() as cnt by SeverityText"
+      }
+    },
+    {
+      "name": "q57-group-by-scope-or-top20",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error failed') | stats count() as cnt by ScopeName | sort - cnt | head 20"
+      }
+    },
+    {
+      "name": "q58-group-by-scope-regexp-top20",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], '/charg.*/') | stats count() as cnt by ScopeName | sort - cnt | head 20"
+      }
+    },
+    {
+      "name": "q59-group-by-scope-fuzzy-top20",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], 'connection~1', fuzzy_max_expansions=1024) | stats count() as cnt by ScopeName | sort - cnt | head 20"
+      }
+    },
+    {
+      "name": "q60-group-by-scope-or-unordered",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error failed') | stats count() as cnt by ScopeName"
+      }
+    },
+    {
+      "name": "q61-group-by-minute-term",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error') | stats count() as cnt by span(Timestamp, 1m) as minute | sort minute"
+      }
+    },
+    {
+      "name": "q62-group-by-minute-and",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'failed order', operator='AND') | stats count() as cnt by span(Timestamp, 1m) as minute | sort minute"
+      }
+    },
+    {
+      "name": "q63-group-by-minute-phrase",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match_phrase(Body, 'failed to place order') | stats count() as cnt by span(Timestamp, 1m) as minute | sort minute"
+      }
+    },
+    {
+      "name": "q64-group-by-minute-or",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error failed charge') | stats count() as cnt by span(Timestamp, 1m) as minute | sort minute"
+      }
+    },
+    {
+      "name": "q65-group-by-minute-term-unordered",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error') | stats count() as cnt by span(Timestamp, 1m) as minute"
+      }
+    },
+    {
+      "name": "q66-group-by-severity-service-term",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where ServiceName = 'frontend' and match(Body, 'failed') | stats count() as cnt by SeverityText | sort - cnt"
+      }
+    },
+    {
+      "name": "q67-group-by-severity-scope-or-top20",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error failed') | stats count() as cnt by SeverityText, ScopeName | sort - cnt | head 20"
+      }
+    },
+    {
+      "name": "q68-recent-checkout-and-window-30m",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where ServiceName = 'checkout' and match(Body, 'failed order', operator='AND') and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 00:30:00' | sort - Timestamp | fields Timestamp, ServiceName, SeverityText, Body | head 100"
+      }
+    },
+    {
+      "name": "q69-recent-or-severity-window-30m",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error failed charge') and SeverityNumber >= 13 and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 00:30:00' | sort - Timestamp | fields Timestamp, ServiceName, SeverityText, Body | head 100"
+      }
+    },
+    {
+      "name": "q70-recent-term-window-6h",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error') and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 06:00:00' | sort - Timestamp | fields Timestamp, ServiceName, SeverityText, Body | head 100"
+      }
+    },
+    {
+      "name": "q71-recent-phrase-window-6h",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match_phrase(Body, 'failed to place order') and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 06:00:00' | sort - Timestamp | fields Timestamp, ServiceName, SeverityText, Body | head 100"
+      }
+    },
+    {
+      "name": "q72-recent-payment-charge-window-30m",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where ServiceName = 'payment' and match(Body, 'charge') and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 00:30:00' | sort - Timestamp | fields Timestamp, ServiceName, SeverityText, Body | head 100"
+      }
+    },
+    {
+      "name": "q73-recent-cart-window-30m",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where ServiceName = 'cart' and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 00:30:00' | sort - Timestamp | fields Timestamp, ServiceName, SeverityText, Body | head 100"
+      }
+    },
+    {
+      "name": "q74-recent-regexp-window-6h",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], '/charg.*/') and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 06:00:00' | sort - Timestamp | fields Timestamp, ServiceName, SeverityText, Body | head 100"
+      }
+    },
+    {
+      "name": "q75-recent-or-3-tokens-window-30m",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'connection request conversion') and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 00:30:00' | sort - Timestamp | fields Timestamp, ServiceName, SeverityText, Body | head 100"
+      }
+    },
+    {
+      "name": "q76-recent-checkout-and-window-30m-unordered",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where ServiceName = 'checkout' and match(Body, 'failed order', operator='AND') and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 00:30:00' | fields Timestamp, ServiceName, SeverityText, Body | head 100"
+      }
+    },
+    {
+      "name": "q77-recent-or-severity-window-30m-unordered",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error failed charge') and SeverityNumber >= 13 and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 00:30:00' | fields Timestamp, ServiceName, SeverityText, Body | head 100"
+      }
+    },
+    {
+      "name": "q78-recent-term-window-6h-unordered",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'error') and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 06:00:00' | fields Timestamp, ServiceName, SeverityText, Body | head 100"
+      }
+    },
+    {
+      "name": "q79-recent-phrase-window-6h-unordered",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match_phrase(Body, 'failed to place order') and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 06:00:00' | fields Timestamp, ServiceName, SeverityText, Body | head 100"
+      }
+    },
+    {
+      "name": "q80-recent-payment-charge-window-30m-unordered",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where ServiceName = 'payment' and match(Body, 'charge') and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 00:30:00' | fields Timestamp, ServiceName, SeverityText, Body | head 100"
+      }
+    },
+    {
+      "name": "q81-recent-cart-window-30m-unordered",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where ServiceName = 'cart' and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 00:30:00' | fields Timestamp, ServiceName, SeverityText, Body | head 100"
+      }
+    },
+    {
+      "name": "q82-recent-regexp-window-6h-unordered",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where query_string(['Body'], '/charg.*/') and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 06:00:00' | fields Timestamp, ServiceName, SeverityText, Body | head 100"
+      }
+    },
+    {
+      "name": "q83-recent-or-3-tokens-window-30m-unordered",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where match(Body, 'connection request conversion') and Timestamp >= '2025-09-23 00:00:00' and Timestamp <= '2025-09-23 00:30:00' | fields Timestamp, ServiceName, SeverityText, Body | head 100"
+      }
+    },
+    {
+      "name": "q84-join-frontend-failed-payment",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where TraceId != '' and ServiceName = 'frontend' and match(Body, 'failed') | inner join left = a right = b ON a.TraceId = b.TraceId [ source = {{index_name | default('searchbench')}} | where ServiceName = 'payment' | fields TraceId ] | stats dc(a.TraceId) as cnt"
+      }
+    },
+    {
+      "name": "q85-join-or-payment",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where TraceId != '' and match(Body, 'error failed') | inner join left = a right = b ON a.TraceId = b.TraceId [ source = {{index_name | default('searchbench')}} | where ServiceName = 'payment' | fields TraceId ] | stats dc(a.TraceId) as cnt"
+      }
+    },
+    {
+      "name": "q86-join-phrase-payment",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where TraceId != '' and match_phrase(Body, 'failed to place order') | inner join left = a right = b ON a.TraceId = b.TraceId [ source = {{index_name | default('searchbench')}} | where ServiceName = 'payment' | fields TraceId ] | stats dc(a.TraceId) as cnt"
+      }
+    },
+    {
+      "name": "q87-join-regexp-frontend",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where TraceId != '' and query_string(['Body'], '/charg.*/') | inner join left = a right = b ON a.TraceId = b.TraceId [ source = {{index_name | default('searchbench')}} | where ServiceName = 'frontend' | fields TraceId ] | stats dc(a.TraceId) as cnt"
+      }
+    },
+    {
+      "name": "q88-join-and-cart",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where TraceId != '' and match(Body, 'failed order', operator='AND') | inner join left = a right = b ON a.TraceId = b.TraceId [ source = {{index_name | default('searchbench')}} | where ServiceName = 'cart' | fields TraceId ] | stats dc(a.TraceId) as cnt"
+      }
+    },
+    {
+      "name": "q89-join-or-frontend",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where TraceId != '' and match(Body, 'connection request') | inner join left = a right = b ON a.TraceId = b.TraceId [ source = {{index_name | default('searchbench')}} | where ServiceName = 'frontend' | fields TraceId ] | stats dc(a.TraceId) as cnt"
+      }
+    },
+    {
+      "name": "q90-join-and-frontend",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where TraceId != '' and match(Body, 'charge request', operator='AND') | inner join left = a right = b ON a.TraceId = b.TraceId [ source = {{index_name | default('searchbench')}} | where ServiceName = 'frontend' | fields TraceId ] | stats dc(a.TraceId) as cnt"
+      }
+    },
+    {
+      "name": "q91-join-term-payment",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where TraceId != '' and match(Body, 'order') | inner join left = a right = b ON a.TraceId = b.TraceId [ source = {{index_name | default('searchbench')}} | where ServiceName = 'payment' | fields TraceId ] | stats dc(a.TraceId) as cnt"
+      }
+    },
+    {
+      "name": "q92-join-prefix-frontend",
+      "operation-type": "raw-request",
+      "path": "/_plugins/_ppl",
+      "method": "POST",
+      "body": {
+        "query": "source = {{index_name | default('searchbench')}} | where TraceId != '' and query_string(['Body'], 'charg*') | inner join left = a right = b ON a.TraceId = b.TraceId [ source = {{index_name | default('searchbench')}} | where ServiceName = 'frontend' | fields TraceId ] | stats dc(a.TraceId) as cnt"
+      }
+    }

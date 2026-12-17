@@ -1,0 +1,98 @@
+{
+  "operation": "q54-group-by-severity-or-ordered",
+  "warmup-iterations": {{ q54_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q54_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q54_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q54_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q55-group-by-severity-term-ordered",
+  "warmup-iterations": {{ q55_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q55_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q55_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q55_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q56-group-by-severity-and-unordered",
+  "warmup-iterations": {{ q56_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q56_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q56_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q56_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q57-group-by-scope-or-top20",
+  "warmup-iterations": {{ q57_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q57_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q57_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q57_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q58-group-by-scope-regexp-top20",
+  "warmup-iterations": {{ q58_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q58_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q58_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q58_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q59-group-by-scope-fuzzy-top20",
+  "warmup-iterations": {{ q59_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q59_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q59_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q59_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q60-group-by-scope-or-unordered",
+  "warmup-iterations": {{ q60_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q60_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q60_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q60_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q61-group-by-minute-term",
+  "warmup-iterations": {{ q61_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q61_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q61_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q61_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q62-group-by-minute-and",
+  "warmup-iterations": {{ q62_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q62_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q62_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q62_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q63-group-by-minute-phrase",
+  "warmup-iterations": {{ q63_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q63_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q63_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q63_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q64-group-by-minute-or",
+  "warmup-iterations": {{ q64_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q64_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q64_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q64_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q65-group-by-minute-term-unordered",
+  "warmup-iterations": {{ q65_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q65_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q65_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q65_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q66-group-by-severity-service-term",
+  "warmup-iterations": {{ q66_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q66_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q66_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q66_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q67-group-by-severity-scope-or-top20",
+  "warmup-iterations": {{ q67_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q67_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q67_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q67_clients or search_clients | default(1) }}
+}

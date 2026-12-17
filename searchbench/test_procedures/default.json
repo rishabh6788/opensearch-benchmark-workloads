@@ -1,0 +1,74 @@
+{
+  "name": "searchbench",
+  "description": "Indexes the OTel logs dataset and runs the SearchBench queries (ClickHouse queries.sql, as OpenSearch PPL): count, top-k, group-by, recent and join",
+  "default": true,
+  "schedule": [
+    {% with default_index_settings={}, index_name="searchbench" %}
+    {{ benchmark.collect(parts="../../common_operations/workload_setup.json") }},
+    {% endwith %}
+    {{ benchmark.collect(parts="ppl/setup.json") }},
+    {{ benchmark.collect(parts="ppl/count.json") }},
+    {{ benchmark.collect(parts="ppl/top-k.json") }},
+    {{ benchmark.collect(parts="ppl/group-by.json") }},
+    {{ benchmark.collect(parts="ppl/recent.json") }},
+    {{ benchmark.collect(parts="ppl/join.json") }}
+  ]
+},
+{
+  "name": "searchbench-search-only",
+  "description": "Runs all SearchBench PPL queries against an already-indexed dataset (skip ingest)",
+  "default": false,
+  "schedule": [
+    {{ benchmark.collect(parts="ppl/setup.json") }},
+    {{ benchmark.collect(parts="ppl/count.json") }},
+    {{ benchmark.collect(parts="ppl/top-k.json") }},
+    {{ benchmark.collect(parts="ppl/group-by.json") }},
+    {{ benchmark.collect(parts="ppl/recent.json") }},
+    {{ benchmark.collect(parts="ppl/join.json") }}
+  ]
+},
+{
+  "name": "searchbench-count",
+  "description": "Runs only the SearchBench count PPL queries against an already-indexed dataset (skip ingest)",
+  "default": false,
+  "schedule": [
+    {{ benchmark.collect(parts="ppl/setup.json") }},
+    {{ benchmark.collect(parts="ppl/count.json") }}
+  ]
+},
+{
+  "name": "searchbench-top-k",
+  "description": "Runs only the SearchBench top-k PPL queries against an already-indexed dataset (skip ingest)",
+  "default": false,
+  "schedule": [
+    {{ benchmark.collect(parts="ppl/setup.json") }},
+    {{ benchmark.collect(parts="ppl/top-k.json") }}
+  ]
+},
+{
+  "name": "searchbench-group-by",
+  "description": "Runs only the SearchBench group-by PPL queries against an already-indexed dataset (skip ingest)",
+  "default": false,
+  "schedule": [
+    {{ benchmark.collect(parts="ppl/setup.json") }},
+    {{ benchmark.collect(parts="ppl/group-by.json") }}
+  ]
+},
+{
+  "name": "searchbench-recent",
+  "description": "Runs only the SearchBench recent PPL queries against an already-indexed dataset (skip ingest)",
+  "default": false,
+  "schedule": [
+    {{ benchmark.collect(parts="ppl/setup.json") }},
+    {{ benchmark.collect(parts="ppl/recent.json") }}
+  ]
+},
+{
+  "name": "searchbench-join",
+  "description": "Runs only the SearchBench join PPL queries against an already-indexed dataset (skip ingest)",
+  "default": false,
+  "schedule": [
+    {{ benchmark.collect(parts="ppl/setup.json") }},
+    {{ benchmark.collect(parts="ppl/join.json") }}
+  ]
+}

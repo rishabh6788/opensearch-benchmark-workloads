@@ -1,0 +1,63 @@
+{
+  "operation": "q84-join-frontend-failed-payment",
+  "warmup-iterations": {{ q84_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q84_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q84_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q84_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q85-join-or-payment",
+  "warmup-iterations": {{ q85_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q85_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q85_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q85_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q86-join-phrase-payment",
+  "warmup-iterations": {{ q86_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q86_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q86_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q86_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q87-join-regexp-frontend",
+  "warmup-iterations": {{ q87_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q87_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q87_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q87_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q88-join-and-cart",
+  "warmup-iterations": {{ q88_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q88_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q88_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q88_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q89-join-or-frontend",
+  "warmup-iterations": {{ q89_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q89_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q89_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q89_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q90-join-and-frontend",
+  "warmup-iterations": {{ q90_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q90_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q90_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q90_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q91-join-term-payment",
+  "warmup-iterations": {{ q91_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q91_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q91_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q91_clients or search_clients | default(1) }}
+},
+{
+  "operation": "q92-join-prefix-frontend",
+  "warmup-iterations": {{ q92_warmup_iterations or warmup_iterations | default(10) | tojson }},
+  "iterations": {{ q92_iterations or test_iterations | default(50) | tojson }},
+  "target-throughput": {{ q92_target_throughput or target_throughput | default(2) | tojson }},
+  "clients": {{ q92_clients or search_clients | default(1) }}
+}
