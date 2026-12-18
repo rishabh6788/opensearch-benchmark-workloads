@@ -1,6 +1,6 @@
 {
   "settings": {
-    "index.number_of_shards": {{ spans_shards | default(6) }},
+    "index.number_of_shards": {{ number_of_shards | default(6) }},
     "index.number_of_replicas": {{ number_of_replicas | default(0) }},
     "index.requests.cache.enable": {{ index_caches_enabled | default(false) | tojson }},
     "index.queries.cache.enabled": {{ index_caches_enabled | default(false) | tojson }},
