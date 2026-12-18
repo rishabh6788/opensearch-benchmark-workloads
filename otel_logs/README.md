@@ -181,11 +181,13 @@ exist yet.
 | `warmup_iterations` | 1 | Warmup iterations per query. |
 | `test_iterations` | 3 | Measured iterations per query. |
 | `search_clients` | 1 | Clients per query. |
+| `target_throughput` | 1 | Target throughput per query, in operations per second. |
 
 The ingest procedure also takes the `common_operations/workload_setup.json` parameters, such as
 `bulk_indexing_clients` (default 8) and `cluster_health`. Per-query overrides follow the pattern
 `<operation name with _>_<param>`, for example `q07_errors_by_service_iterations`,
-`q07_errors_by_service_warmup_iterations` and `q07_errors_by_service_clients`.
+`q07_errors_by_service_warmup_iterations`, `q07_errors_by_service_clients` and
+`q07_errors_by_service_target_throughput`.
 
 ## Provenance
 
