@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "description": "OpenTelemetry logs and spans (obgen W1 dataset, two indices) run as PPL queries: 44 observability queries plus a request-path baseline",
+  "indices": [
+    { "name": "{{ logs_index_name | default('otel-logs') }}",   "body": "index-logs.json" },
+    { "name": "{{ spans_index_name | default('otel-spans') }}", "body": "index-spans.json" }
+  ],
+  "corpora": [
+    {
+      "name": "otel_logs",
+      "base-url": "https://dbyiw3u3rf9yr.cloudfront.net/corpora/otel_logs",
+      "documents": [
+        { "source-file": "obench-otel-100m-logs.ndjson.bz2",  "target-index": "{{ logs_index_name | default('otel-logs') }}",   "document-count": 100116080, "compressed-bytes": 6245284362, "uncompressed-bytes": 143515941671 },
+        { "source-file": "obench-otel-100m-spans.ndjson.bz2", "target-index": "{{ spans_index_name | default('otel-spans') }}", "document-count": 99969540, "compressed-bytes": 6742287202, "uncompressed-bytes": 157021052029 }
+      ]
+    }
+  ],
+  "operations": [
+    {{ benchmark.collect(parts="operations/*.json") }}
+  ],
+  "test_procedures": [
+    {{ benchmark.collect(parts="test_procedures/*.json") }}
+  ]
+}
