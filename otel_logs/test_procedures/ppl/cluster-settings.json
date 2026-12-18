@@ -1,0 +1,11 @@
+{
+  "name": "concurrent-search-settings",
+  "operation": {
+    "operation-type": "put-settings",
+    "body": {
+      "persistent": {
+        "search.concurrent.max_slice_count": {{ concurrent_max_slice_count | tojson }}
+      }
+    }
+  }
+}

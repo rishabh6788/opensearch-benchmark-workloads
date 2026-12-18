@@ -1,0 +1,28 @@
+{
+  "name": "otel_logs",
+  "description": "Creates the logs and spans indices, bulk-loads both corpus files, and runs the 45 PPL queries",
+  "default": true,
+  "schedule": [
+    {%- if concurrent_max_slice_count is defined %}
+    {{ benchmark.collect(parts="ppl/cluster-settings.json") }},
+    {%- endif %}
+    {% with default_index_settings={}, index_name="_all", request_timeout=request_timeout | default(600) %}
+    {{ benchmark.collect(parts="../../common_operations/workload_setup.json") }},
+    {% endwith %}
+    {
+      "operation": "flush-all"
+    },
+    {{ benchmark.collect(parts="ppl/otel-schedule.json") }}
+  ]
+},
+{
+  "name": "otel_logs-query-only",
+  "description": "Runs the 45 PPL queries against ALREADY LOADED logs and spans indices. No indexing, no index deletion.",
+  "default": false,
+  "schedule": [
+    {%- if concurrent_max_slice_count is defined %}
+    {{ benchmark.collect(parts="ppl/cluster-settings.json") }},
+    {%- endif %}
+    {{ benchmark.collect(parts="ppl/otel-schedule.json") }}
+  ]
+}

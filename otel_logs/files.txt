@@ -1,0 +1,2 @@
+logs.json.bz2
+spans.json.bz2
